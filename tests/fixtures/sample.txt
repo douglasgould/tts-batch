@@ -1,0 +1,9 @@
+Hello world, this is a test of the text to speech system with GPU acceleration. The quick brown fox jumps over the lazy dog.
+
+This is a second paragraph to test multi-paragraph processing.
+
+And a third paragraph with some *emphasis markers* that should be removed during preprocessing.
+
+- o -
+
+This text comes after a scene marker that should be replaced with paragraph breaks.

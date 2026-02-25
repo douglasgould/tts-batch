@@ -1,0 +1,78 @@
+BASELINE: No emphasis.
+I never said she took the money.
+
+=== EMPHASIS ON "NEVER" ===
+
+TEST 1: Asterisks.
+I *never* said she took the money.
+
+TEST 2: Underscores.
+I _never_ said she took the money.
+
+TEST 3: Ellipsis.
+I ...never... said she took the money.
+
+TEST 4: Em-dash.
+I —never— said she took the money.
+
+TEST 5: Quotes.
+I "never" said she took the money.
+
+TEST 6: Semicolons.
+I ;never; said she took the money.
+
+TEST 7: Commas.
+I ,never, said she took the money.
+
+TEST 8: Periods.
+I .never. said she took the money.
+
+TEST 9: Hyphens.
+I -never- said she took the money.
+
+TEST 10: Capitalization.
+I NEVER said she took the money.
+
+TEST 11: Repeated word.
+I never never said she took the money.
+
+TEST 12: Just stripped.
+I never said she took the money.
+
+=== EMPHASIS ON "SHE" ===
+
+TEST 13: Asterisks.
+I never said *she* took the money.
+
+TEST 14: Underscores.
+I never said _she_ took the money.
+
+TEST 15: Ellipsis.
+I never said ...she... took the money.
+
+TEST 16: Em-dash.
+I never said —she— took the money.
+
+TEST 17: Quotes.
+I never said "she" took the money.
+
+TEST 18: Semicolons.
+I never said ;she; took the money.
+
+TEST 19: Commas.
+I never said ,she, took the money.
+
+TEST 20: Periods.
+I never said .she. took the money.
+
+TEST 21: Hyphens.
+I never said -she- took the money.
+
+TEST 22: Capitalization.
+I never said SHE took the money.
+
+TEST 23: Repeated word.
+I never said she she took the money.
+
+TEST 24: Just stripped.
+I never said she took the money.

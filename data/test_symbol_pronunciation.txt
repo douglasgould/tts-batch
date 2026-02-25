@@ -1,0 +1,51 @@
+Test 1: Asterisk emphasis (markdown-style)
+This is *very important* information that should be emphasized.
+The *quick* brown fox jumps over the *lazy* dog.
+
+Test 2: Asterisk bullets (should these be removed?)
+* First bullet point
+* Second bullet point
+* Third bullet point with *emphasis* inside
+
+Test 3: Scene markers
+This is the first scene.
+
+- o -
+
+This is the second scene after a marker.
+
+Test 4: Mixed emphasis styles
+This text has *multiple* words with *emphasis* throughout the sentence.
+Some emphasis spans *multiple words together* in one phrase.
+
+Test 5: Nested or adjacent asterisks
+**Double asterisks** for bold in markdown.
+This has *emphasis* and **bold** mixed together.
+
+Test 6: Asterisks in different contexts
+The formula is: 2 * 3 = 6
+Use the wildcard: *.txt to match all files
+Footnote reference*
+
+Test 7: Other symbols to consider
+This has em-dashes—like this—in the text.
+This has parentheses (which contain asides) in sentences.
+This has "quotation marks" around dialogue.
+This has ellipsis... for trailing thoughts.
+
+Test 8: Numbers and special cases
+Call me at 555-1234.
+The year was 2024.
+Temperature: -5°C or 23°F
+Price: $19.99 or €15.50
+
+Test 9: Capitalization test (current strategy)
+With normalization: *important* becomes IMPORTANT
+And *very critical* becomes VERY CRITICAL
+Does this sound natural?
+
+Test 10: Alternative suggestions to test manually
+Comma pauses: ,important, information
+Exclamation: important information!
+Leave as-is: *important* (does Kokoro say "asterisk"?)
+Underscores: _important_ information
