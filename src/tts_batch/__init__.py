@@ -209,7 +209,8 @@ def generate_audio_chunks(
         
         # Generate audio to temp file
         try:
-            sf.write(str(temp_file), audio, 24000)
+            # Explicitly specify format and subtype for .tmp file
+            sf.write(str(temp_file), audio, 24000, format='WAV', subtype='PCM_16')
             
             # Validate temp file
             if not validate_wav_file(temp_file):

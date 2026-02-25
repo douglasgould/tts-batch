@@ -8,6 +8,7 @@ dependencies = [
     "kokoro>=0.9.4",
     "soundfile",
     "torch",
+    "pip",  # Required by kokoro for model downloads
 ]
 
 [project.optional-dependencies]
