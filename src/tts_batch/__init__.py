@@ -26,13 +26,26 @@ def check_gpu():
         return False
 
 
-def process_text(text: str) -> str:
-    """Process text by removing scene markers and asterisks."""
+def process_text(text: str, normalize: bool = True) -> str:
+    """Process text by removing scene markers and handling emphasis.
+    
+    Args:
+        text: Input text to process
+        normalize: If True, apply text normalization (remove/replace special markers)
+    
+    Returns:
+        Processed text
+    """
+    if not normalize:
+        return text
+    
     # Replace scene breaks with paragraph breaks
     text = text.replace('- o -', '\n\n')
     
-    # Remove asterisks (emphasis markers)
-    text = text.replace('*', '')
+    # Handle asterisk emphasis: *word* -> WORD (capitalization for emphasis)
+    # This preserves the intent of emphasis without TTS saying "asterisk"
+    import re
+    text = re.sub(r'\*([^*]+)\*', lambda m: m.group(1).upper(), text)
     
     return text
 
@@ -83,14 +96,14 @@ def concatenate_with_ffmpeg(chunk_files: List[Path], output_file: Path) -> bool:
     ]
     
     try:
-        subprocess.run(cmd, check=True, capture_output=True)
+        subprocess.run(cmd, check=True, capture_output=True, cwd=str(chunk_files[0].parent))
         return True
     except subprocess.CalledProcessError as e:
         print(f"Error running ffmpeg: {e}")
         return False
 
 
-def process_file(txt_file: Path, voice: str = 'af_heart'):
+def process_file(txt_file: Path, voice: str = 'af_heart', normalize: bool = True):
     """Process a single text file."""
     print(f"\n{'='*60}")
     print(f"Processing {txt_file.name}...")
@@ -98,7 +111,7 @@ def process_file(txt_file: Path, voice: str = 'af_heart'):
     
     # Read and process text
     text = txt_file.read_text(encoding='utf-8')
-    text = process_text(text)
+    text = process_text(text, normalize=normalize)
     
     # Save processed text
     log_file = txt_file.with_suffix('.log')
@@ -148,6 +161,18 @@ def main():
         default='af_heart',
         help='Voice to use (default: af_heart)'
     )
+    parser.add_argument(
+        '--normalize',
+        action='store_true',
+        default=True,
+        help='Apply text normalization (enabled by default)'
+    )
+    parser.add_argument(
+        '--no-normalize',
+        dest='normalize',
+        action='store_false',
+        help='Disable text normalization'
+    )
     
     args = parser.parse_args()
     
@@ -165,11 +190,15 @@ def main():
         return 1
     
     print(f"\nFound {len(txt_files)} file(s) to process")
+    if args.normalize:
+        print("Text normalization: ENABLED")
+    else:
+        print("Text normalization: DISABLED")
     
     # Process each file
     for txt_file in txt_files:
         try:
-            process_file(txt_file, voice=args.voice)
+            process_file(txt_file, voice=args.voice, normalize=args.normalize)
         except Exception as e:
             print(f"Error processing {txt_file.name}: {e}")
             continue
